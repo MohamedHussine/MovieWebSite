@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ActionFlix - Premium Action Movies</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e50914;
+            --dark-bg: #141414;
+            --dark-card: #1f1f1f;
+            --dark-text: #ffffff;
+            --light-bg: #f8f9fa;
+            --light-card: #ffffff;
+            --light-text: #212529;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--light-text);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        .navbar-brand {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--primary-color) !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1489599809505-fc6c5396a9b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .dark-mode .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1489599809505-fc6c5396a9b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-image-container {
+            margin: 2rem auto;
+            max-width: 900px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.03);
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 2rem;
+            color: white;
+        }
+
+        .hero-image-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-card {
+            background-color: var(--light-card);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .movie-card {
+            background-color: var(--dark-card);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info {
+            padding: 1.5rem;
+        }
+
+        .movie-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-rating {
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .movie-description {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .dark-mode .movie-description {
+            color: #b0b0b0;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #b8070f;
+            border-color: #b8070f;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        .dark-mode .section-title {
+            color: white;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .footer {
+            background-color: var(--dark-card);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .dark-mode .footer {
+            background-color: #0a0a0a;
+        }
+
+        .genre-tag {
+            display: inline-block;
+            background-color: rgba(229, 9, 20, 0.1);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dark-mode .genre-tag {
+            background-color: rgba(229, 9, 20, 0.2);
+        }
+
+        .featured-movie {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .featured-movie img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .featured-movie:hover img {
+            transform: scale(1.05);
+        }
+
+        .featured-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 2rem;
+            color: white;
+        }
+
+        .featured-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .trailer-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .trailer-btn:hover {
+            background-color: #b8070f;
+            color: white;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .featured-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-image {
+                height: 250px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">ACTIONFLIX</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Movies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">TV Shows</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">New & Popular</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">My List</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="theme-toggle me-3" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <form class="d-flex">
+                        <input class="form-control me-2" type="search" placeholder="Search">
+                        <button class="btn btn-outline-light" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="hero-title">EXPLORE THE ULTIMATE ACTION EXPERIENCE</h1>
+                    <p class="hero-subtitle">From explosive blockbusters to intense thrillers, discover the best action movies that will keep you on the edge of your seat.</p>
+                    
+                    <!-- Beautiful Image Under the Title -->
+                    <div class="hero-image-container">
+                        <img src="https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Action Movie Collage" class="hero-image">
+                        <div class="hero-image-overlay">
+                            <h3 class="hero-image-title">NOW STREAMING: THE BEST ACTION MOVIES OF 2023</h3>
+                            <p>Explosive stunts, intense chase scenes, and heart-pounding moments await</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg"><i class="fas fa-play me-2"></i> Watch Now</button>
+                        <button class="btn btn-outline-light btn-lg"><i class="fas fa-info-circle me-2"></i> More Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Movie -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Featured Movie</h2>
+            <div class="featured-movie">
+                <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Featured Movie">
+                <div class="featured-overlay">
+                    <h3 class="featured-title">MISSION: IMPOSSIBLE - DEAD RECKONING</h3>
+                    <p class="mb-3">Ethan Hunt and his IMF team must track down a terrifying new weapon that threatens all of humanity if it falls into the wrong hands.</p>
+                    <div class="mb-3">
+                        <span class="genre-tag">Action</span>
+                        <span class="genre-tag">Adventure</span>
+                        <span class="genre-tag">Thriller</span>
+                    </div>
+                    <button class="trailer-btn"><i class="fas fa-play me-2"></i> Watch Trailer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Movies -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Popular Action Movies</h2>
+            <div class="row">
+                <!-- Movie 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="John Wick">
+                        <div class="movie-info">
+                            <h4 class="movie-title">John Wick: Chapter 4</h4>
+                            <div class="movie-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                            <p class="movie-description">John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy.</p>
+                            <div class="mb-3">
+                                <span class="genre-tag">Action</span>
+                                <span class="genre-tag">Thriller</span>
+                            </div>
+                            <button class="btn btn-primary w-100">Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Movie 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1585951237318-9ea5e175b891?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Fast X">
+                        <div class="movie-info">
+                            <h4 class="movie-title">Fast X</h4>
+                            <div class="movie-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                            <p class="movie-description">Dom Toretto and his family are targeted by the vengeful son of drug kingpin Hernan Reyes.</p>
+                            <div class="mb-3">
+                                <span class="genre-tag">Action</span>
+                                <span class="genre-tag">Crime</span>
+                            </div>
+                            <button class="btn btn-primary w-100">Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Movie 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="The Batman">
+                        <div class="movie-info">
+                            <h4 class="movie-title">The Batman</h4>
+                            <div class="movie-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                            <p class="movie-description">When a killer targets Gotham's elite with a series of sadistic machinations, Batman must uncover the culprit.</p>
+                            <div class="mb-3">
+                                <span class="genre-tag">Action</span>
+                                <span class="genre-tag">Crime</span>
+                                <span class="genre-tag">Drama</span>
+                            </div>
+                            <button class="btn btn-primary w-100">Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Movie 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2056&q=80" alt="Top Gun: Maverick">
+                        <div class="movie-info">
+                            <h4 class="movie-title">Top Gun: Maverick</h4>
+                            <div class="movie-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                            <p class="movie-description">After thirty years, Maverick is still pushing the envelope as a top naval aviator, but must confront ghosts of his past.</p>
+                            <div class="mb-3">
+                                <span class="genre-tag">Action</span>
+                                <span class="genre-tag">Drama</span>
+                            </div>
+                            <button class="btn btn-primary w-100">Watch Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Movies -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Coming Soon</h2>
+            <div class="row">
+                <!-- Movie 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="The Expendables 4">
+                        <div class="movie-info">
+                            <h4 class="movie-title">The Expendables 4</h4>
+                            <div class="movie-rating">
+                                <span class="text-muted">Coming December 2023</span>
+                            </div>
+                            <p class="movie-description">The Expendables are back for one more mission when a terrorist threat emerges that could change the world order.</p>
+                            <div class="mb-3">
+                                <span class="genre-tag">Action</span>
+                                <span class="genre-tag">Adventure</span>
+                            </div>
+                            <button class="btn btn-outline-primary w-100">Add to Watchlist</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Movie 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Indiana Jones 5">
+                        <div class="movie-info">
+                            <h4 class="movie-title">Indiana Jones 5</h4>
+                            <div class="movie-rating">
+                                <span class="text-muted">Coming June 2023</span>
+                            </div>
+                            <p class="movie-description">Archaeologist Indiana Jones races against time to retrieve a legendary artifact that can change the course of history.</p>
+                            <div class="mb-3">
+                                <span class="genre-tag">Action</span>
+                                <span class="genre-tag">Adventure</span>
+                            </div>
+                            <button class="btn btn-outline-primary w-100">Add to Watchlist</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Movie 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="The Marvels">
+                        <div class="movie-info">
+                            <h4 class="movie-title">The Marvels</h4>
+                            <div class="movie-rating">
+                                <span class="text-muted">Coming November 2023</span>
+                            </div>
+                            <p class="movie-description">Carol Danvers, Kamala Khan, and Monica Rambeau team up to save the universe when their powers become entangled.</p>
+                            <div class="mb-3">
+                                <span class="genre-tag">Action</span>
+                                <span class="genre-tag">Adventure</span>
+                                <span class="genre-tag">Sci-Fi</span>
+                            </div>
+                            <button class="btn btn-outline-primary w-100">Add to Watchlist</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="mb-3">ACTIONFLIX</h3>
+                    <p>Your ultimate destination for high-octane action movies and thrilling entertainment experiences.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Movies</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">TV Shows</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">New & Popular</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">My List</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Genres</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none">Action</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Adventure</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Thriller</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Sci-Fi</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">Crime</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Subscribe</h5>
+                    <p>Get the latest updates on new movies and exclusive offers.</p>
+                    <form>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 ActionFlix. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-white text-decoration-none me-3">Terms of Service</a>
+                    <a href="#" class="text-white text-decoration-none">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        // Check for saved theme preference or respect OS preference
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Movie card hover effect enhancement
+        document.addEventListener('DOMContentLoaded', function() {
+            const movieCards = document.querySelectorAll('.movie-card');
+            
+            movieCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
